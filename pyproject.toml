@@ -1,17 +1,40 @@
 [project]
 name = "jsub"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.2.0"
+description = "Slurm job-array CLI with optional Pulse file discovery"
 readme = "README.md"
 authors = [
     { name = "mthornton", email = "mthornton@microseismic.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+pulse = [
+    "pulse-sdk",
+]
+dev = [
+    "pytest>=8",
+    "pulse-sdk",
+]
 
 [project.scripts]
-jsub = "jsub:main"
+jsub = "jsub.submit_array:cli"
+jsub-status = "jsub.job_status:cli"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jsub"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.uv.sources]
+pulse-sdk = { path = "../pulse/packages/pulse_sdk", editable = true }
+pulse-schemas = { path = "../pulse/packages/pulse_schemas", editable = true }
